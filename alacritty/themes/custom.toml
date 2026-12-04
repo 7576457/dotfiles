@@ -1,0 +1,18 @@
+[colors.primary]
+background = "#0a0e14"
+foreground = "#e0ded8"
+
+[colors.cursor]
+text   = "#0a0e14"
+cursor = "#e0ded8"
+
+[colors.normal]
+black   = "#0a0e14"
+red     = "#f07178"
+green   = "#c2d94c"
+yellow  = "#ffb454"
+blue    = "#59c2ff"
+magenta = "#ffee99"
+cyan    = "#95e6cb"
+white   = "#e0ded8"
+

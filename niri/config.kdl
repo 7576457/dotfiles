@@ -8,6 +8,8 @@ hotkey-overlay { skip-at-startup; }
 
 spawn-at-startup "/home/hehs/.config/waybar/warm.sh" "daemon"
 spawn-at-startup "wl-gammarelay-rs" "run"
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
+spawn-at-startup "sh" "-c" "wl-paste --type image --watch cliphist store"
 
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+app_id=$(niri msg --json focused-window | grep -o '"app_id":"[^"]*"' | cut -d'"' -f4)
+
+CLEAR='[ Очистить историю ]'
+
+OPTS=(-i -b -w -l 10 --fixed-height -W 0.4 -p '' --fn 'monospace 12'
+  --tb '#7B6D99' --tf '#110A21'
+  --fb '#1E1B25' --ff '#D9D3E8'
+  --cb '#837999' --cf '#110A21'
+  --nb '#251F32' --nf '#D9D3E8'
+  --ab '#1E1B25' --af '#D9D3E8'
+  --hb '#7B6D99' --hf '#110A21'
+  --sb '#837999' --sf '#110A21'
+  --fbb '#110A21' --fbf '#837999'
+  --scb '#1E1B25' --scf '#7B6D99')
+
+selection=$({ cliphist list; printf '%s\n' "$CLEAR"; } | bemenu "${OPTS[@]}")
+code=$?
+
+[ -z "$selection" ] && exit 0
+
+# Очxxxxистка всей истории (с подтверждением)
+if [ "$selection" = "$CLEAR" ]; then
+  answer=$(printf 'Нет\nДа, очистить всё\n' | bemenu "${OPTS[@]}" -l 2)
+  [ "$answer" = "Да, очистить всё" ] && cliphist wipe
+  exit 0
+fi
+
+# Alt+1: удалить только выбранную запись
+if [ "$code" -eq 10 ]; then
+  printf '%s' "$selection" | cliphist delete
+  exit 0
+fi
+
+printf '%s' "$selection" | cliphist decode | wl-copy
+sleep 0.05
+
+case "${app_id,,}" in
+  alacritty|foot|footclient|kitty|*wezterm*|*ghostty*|xterm|*konsole*|*terminal*)
+    wtype -M ctrl -M shift -k v -m shift -m ctrl ;;
+  *)
+    wtype -M ctrl -k v -m ctrl ;;
+esac

@@ -12,8 +12,6 @@
     "editor.scrollbar.horizontal": "hidden",
     "editor.renderWhitespace": "all",
     "editor.inlineSuggest.enabled": false,
-
-    "breadcrumbs.enabled": false,
     "workbench.editor.showTabs": "none",
     "workbench.editor.tabActionCloseVisibility": false,
     "workbench.editor.enablePreview": false,
@@ -25,7 +23,7 @@
     "workbench.sideBar.location": "right",
     "workbench.activityBar.location": "hidden",
     "workbench.iconTheme": "material-icon-theme",
-    "workbench.colorTheme": "Dark Modern",
+    "workbench.colorTheme": "Navigate Dark",
     "workbench.settings.showAISearchToggle": false,
 
     "window.menuBarVisibility": "hidden",
@@ -82,5 +80,6 @@
     "dart.lineLength": 120,
 
     "python.terminal.activateEnvironment": false,
-    "git.openRepositoryInParentFolders": "never"
+    "git.openRepositoryInParentFolders": "never",
+    "currentLineBlame.enabled": true
 }
